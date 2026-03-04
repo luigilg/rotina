@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Rotina</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/10.10.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.10.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.10.0/firebase-firestore-compat.js"></script>
+</head>
+<body>
+    <div id="app">
+        <header id="appHeader">
+            <div class="header-top-row">
+                <h1 id="appTitle"><span class="title-main">rotina</span><span id="titleRoutineCode" class="title-code"> </span></h1>
+                <div class="header-auth-controls">
+                    <button id="openAuthModalBtn" class="auth-btn">Entrar</button>
+                    <button id="logoutBtn" class="auth-btn" style="display: none;">Sair</button>
+                </div>
+                <div id="currentActivityDisplay">
+                    Agora: <span id="nowActivityText">-</span>
+                </div>
+            </div>
+            <div id="routineCodeSection" style="display: none;">
+                <!-- Este input talvez nem seja mais necessário com o auth logado, mas mantemos escondido por enquanto caso precise -->
+                <input type="text" id="routineCodeInput" placeholder="Seu código de rotina">
+                <button id="loadRoutineBtn">Carregar</button>
+            </div>
+            <div id="daySelectorContainer">
+            </div>
+            <div class="header-actions-group">
+                <button id="copyDayBtn" class="header-action-btn">Copiar Dia</button>
+                <button id="clearAllBlocksHeaderBtn" class="header-action-btn danger-btn">Limpar Dia</button>
+            </div>
+        </header>
+
+        <div id="timeGridContainer">
+        </div>
+    </div>
+
+    <div id="bottomActionToolbar">
+        <button id="assignActivityToSelectedBtn">Atribuir</button>
+        <button id="clearSelectedBlocksBtn">Limpar</button>
+        <button id="manageActivitiesBtn">Gerenciar</button>
+        <button id="saveRoutineCloudBtn">Salvar</button>
+    </div>
+
+    <div id="activityModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">×</span>
+            <h2>Gerenciar Atividades</h2>
+            <form id="activityForm">
+                <input type="hidden" id="activityId">
+                <div class="form-row">
+                    <div class="form-group form-group-name">
+                        <label for="activityName">Nome:</label>
+                        <input type="text" id="activityName" required>
+                    </div>
+                    <div class="form-group form-group-color">
+                        <label for="activityColor">Cor:</label>
+                        <input type="color" id="activityColor" value="#FFFFFF">
+                    </div>
+                    <div class="form-group form-group-emoji">
+                        <label for="activityEmoji">Emoji:</label>
+                        <input type="text" id="activityEmoji" maxlength="2" placeholder="">
+                    </div>
+                </div>
+                <button type="submit" id="saveActivityBtn">Adicionar Atividade</button>
+            </form>
+            <h3 class="modal-subtitle">Atividades Existentes:</h3>
+            <div class="activities-list-container-no-scroll">
+                <ul id="activitiesList"></ul>
+            </div>
+        </div>
+    </div>
+
+    <div id="selectActivityForBlocksModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">×</span>
+            <button id="openCreateActivityFromSelectModalBtn" class="add-new-activity-btn-modal full-width-modal-btn">+ Nova Atividade</button>
+            <div class="activities-list-container-no-scroll modal-list-spacing">
+                <ul id="assignableActivitiesList"></ul>
+            </div>
+        </div>
+    </div>
+
+    <div id="copyDayModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">×</span>
+            <h2>Copiar Organização do Dia</h2>
+            <p>Copiar de:</p>
+            <select id="copyFromDaySelect">
+            </select>
+            <p>Para: <strong id="copyToDayDisplay"></strong> (dia atual)</p>
+            <button id="confirmCopyDayBtn">Confirmar Cópia</button>
+        </div>
+    </div>
+
+    <div id="loadingOverlay">
+        <div class="spinner"></div>
+        <p>Carregando...</p>
+    </div>
+
+    <!-- Modal de Autenticação -->
+    <div id="authModal" class="modal">
+        <div class="modal-content auth-modal-content">
+            <span class="close-button" id="closeAuthModalBtn">×</span>
+            <h2 id="authModalTitle">Entrar</h2>
+            
+            <form id="authForm" class="form-css">
+                <div class="form-group">
+                    <label for="authEmail">E-mail</label>
+                    <input type="email" id="authEmail" class="form-input" required placeholder="seu@email.com">
+                </div>
+                <div class="form-group">
+                    <label for="authPassword">Senha</label>
+                    <input type="password" id="authPassword" class="form-input" required placeholder="Sua senha secreta">
+                </div>
+                <!-- Mensagem de erro -->
+                <p id="authErrorMessage" class="error-message" style="display: none;"></p>
+                <div style="display: flex; justify-content: center;">
+                    <button type="submit" id="authSubmitBtn" class="auth-btn">Entrar</button>
+                </div>
+            </form>
+
+            <div class="auth-toggle-section">
+                <p id="authToggleText">Ainda não tem conta? <a href="#" id="authToggleBtn">Criar uma agora</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

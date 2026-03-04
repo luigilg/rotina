@@ -1,0 +1,512 @@
+:root {
+    --primary-bg: #121212;
+    --secondary-bg: #181818;
+    --tertiary-bg: #282828;
+    --text-color: #FFFFFF;
+    --text-color-secondary: #b0b0b0;
+    --border-color: #303030;
+    --accent-color: #000000; 
+    --accent-color-hover: #1a1a1a; 
+    --accent-text-color: #FFFFFF;
+    --danger-color: #c53030;
+    --danger-color-hover: #a02020;
+    --warning-color: #d69e2e;
+    --warning-color-hover: #b08026;
+    --success-color: var(--accent-color);
+    --success-color-hover: var(--accent-color-hover);
+    --info-color: var(--accent-color);
+    --info-color-hover: var(--accent-color-hover);
+    --disabled-btn-bg: #404040;
+    --disabled-btn-text: #707070;
+    --block-empty-bg: #383838;
+    --block-border-color: #505050;
+    --block-selected-border-color: #FFFFFF;
+    --block-selected-shadow-color: rgba(255, 255, 255, 0.7);
+    --block-current-border-highlight: var(--accent-text-color);
+    --block-size: 42px;
+    --block-gap: 4px;
+    --grid-padding: 5px;
+    --block-time-label-size: 0.55em;
+    --bottom-toolbar-height: 60px;
+    --app-max-width-desktop: 960px;
+    --past-activity-opacity: 0.35;
+    --past-empty-block-opacity: 0.25;
+    --future-activity-border-thickness: 2.5px;
+}
+
+body {
+    font-family: 'Funnel Display', sans-serif;
+    margin: 0;
+    background-color: var(--primary-bg);
+    color: var(--text-color);
+    box-sizing: border-box;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 0;
+}
+
+#app {
+    width: 100%;
+    min-height: 100vh;
+    background-color: var(--secondary-bg);
+    padding: 15px 5px calc(var(--bottom-toolbar-height) + 15px) 5px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+#appHeader {
+    margin-bottom: 10px;
+    padding: 0 10px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+input {
+    background-color: var(--tertiary-bg);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    padding: 6px 12px;
+    font-size: 0.9em;
+    font-family: 'Funnel Display', sans-serif;
+    font-weight: 700;
+}
+
+button{
+    background-color: var(--accent-color);
+    color: var(--accent-text-color);
+    border: 1px solid var(--border-color);
+    padding: 6px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.9em;
+    font-family: 'Funnel Display', sans-serif;
+    font-weight: 700;
+}
+
+.header-top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+#appHeader h1#appTitle {
+    margin-top: 0;
+    margin-bottom: 0;
+    color: var(--text-color);
+    font-size: 1.8em;
+    font-family: 'Funnel Display', sans-serif;
+    text-align: left;
+    line-height: 1.2;
+}
+#appTitle .title-main {
+    font-weight: 800;
+}
+#appTitle .title-code {
+    font-weight: 400;
+    color: var(--text-color-secondary);
+}
+
+#currentActivityDisplay {
+    font-size: 1.1em;
+    color: var(--text-color-secondary);
+    min-height: 1.2em;
+    text-align: right;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 60%;
+}
+#nowActivityText {
+    font-weight: 700;
+}
+
+.header-auth-controls {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.auth-btn {
+    background-color: var(--tertiary-bg);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    padding: 6px 12px;
+    border-radius: 5px;
+    font-size: 0.9em;
+    cursor: pointer;
+    font-family: 'Funnel Display', sans-serif;
+    font-weight: 700;
+    transition: background-color 0.2s;
+}
+
+.auth-btn:hover {
+    background-color: var(--accent-color-hover);
+}
+
+#routineCodeSection {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 15px;
+    justify-content: center;
+    align-items: center;
+}
+#routineCodeInput {
+    flex-grow: 1;
+    max-width: 200px;
+    padding: 8px 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    background-color: var(--tertiary-bg);
+    color: var(--text-color);
+    font-family: 'Funnel Display', sans-serif;
+    font-size: 0.9em;
+}
+#routineCodeInput::placeholder { color: var(--text-color-secondary);}
+#loadRoutineBtn {
+    padding: 8px 12px;
+    background-color: var(--accent-color);
+    color: var(--accent-text-color);
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-family: 'Funnel Display', sans-serif;
+    font-size: 0.9em;
+    font-weight: 700;
+}
+#loadRoutineBtn:hover { background-color: var(--accent-color-hover); }
+
+#daySelectorContainer {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+    font-family: 'Funnel Display', sans-serif;
+}
+
+.day-btn {
+    background-color: var(--accent-color);
+    color: var(--accent-text-color);
+    border: 1px solid var(--border-color);
+    padding: 7px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.85em;
+    font-weight: 400;
+    font-family: Funnel Display, sans-serif;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    flex-basis: calc(100%/6 - 6px);
+    max-width: 70px;
+    text-align: center;
+}
+.day-btn.is-today {
+    border-color: var(--text-color); 
+    box-shadow: 0 0 5px -1px var(--text-color);
+}
+.day-btn:hover { background-color: #3f3f3f; color: var(--text-color); }
+.day-btn.active {
+    background-color: var(--accent-text-color);
+    color: var(--accent-color);
+    border-color: var(--text-color);
+    font-weight: 700;
+}
+.header-actions-group {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 10px auto 15px auto;
+}
+.header-action-btn {
+    padding: 8px 15px;
+    background-color: var(--accent-color);
+    color: var(--accent-text-color);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: 'Funnel Display', sans-serif;
+    font-size: 0.9em;
+    font-weight: 700;
+    flex-grow: 1;
+    max-width: 180px;
+}
+.header-action-btn.danger-btn {
+    background-color: var(--accent-color);
+    color: var(--accent-text-color);
+    border: 1px solid var(--border-color);
+}
+.header-action-btn.danger-btn:hover { background-color: var(--accent-color-hover); }
+.header-action-btn:not(.danger-btn):hover { background-color: var(--accent-color-hover); }
+
+#bottomActionToolbar {
+    position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%;
+    max-width: var(--app-max-width-desktop); background-color: var(--secondary-bg); z-index: 990;
+    padding: 8px; box-shadow: 0 -2px 8px rgba(0,0,0,0.3); display: flex;
+    justify-content: space-around; gap: 5px; box-sizing: border-box;
+    height: var(--bottom-toolbar-height); align-items: center;
+}
+
+#bottomActionToolbar button {
+    background-color: var(--accent-color);
+    color: var(--accent-text-color);
+    border: 1px solid var(--border-color);
+    padding: 8px 5px; border-radius: 6px; cursor: pointer; font-size: 0.8em;
+    font-weight: 400; font-family: 'Funnel Display', sans-serif;
+    transition: background-color 0.2s ease, opacity 0.2s ease;
+    flex-grow: 1; text-align: center; line-height: 1.2; min-height: 38px;
+    flex-basis: 0;
+}
+#bottomActionToolbar button:hover:not(:disabled) { background-color: var(--accent-color-hover); }
+#bottomActionToolbar button:disabled {
+    background-color: var(--disabled-btn-bg); color: var(--disabled-btn-text);
+    border-color: var(--disabled-btn-bg); cursor: not-allowed; opacity: 0.7;
+}
+
+#timeGridContainer {
+    display: grid; grid-template-columns: auto repeat(6, 1fr); gap: var(--block-gap);
+    background-color: var(--tertiary-bg); padding: var(--grid-padding); border-radius: 8px;
+    border: 1px solid var(--border-color); margin: 0 auto; width: 100%;
+    box-sizing: border-box; flex-grow: 1; overflow-y: auto;
+}
+
+.hour-label {
+    font-weight: 700; font-size: 0.8em; padding: 5px; display: flex; align-items: center;
+    justify-content: center; min-width: 45px; text-align: center; padding-right: 6px; padding-left: 6px;
+    color: var(--text-color-secondary); cursor: pointer; border-radius: 4px; transition: background-color 0.2s ease;
+}
+.hour-label:hover { background-color: rgba(255,255,255,0.05); }
+
+.block-cell-wrapper {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative;
+}
+
+.time-block {
+    width: var(--block-size); height: var(--block-size); background-color: var(--block-empty-bg);
+    border: 1px solid var(--block-border-color); border-radius: 50%; cursor: pointer; display: flex;
+    align-items: center; justify-content: center; font-size: calc(var(--block-size) * 0.55);
+    transition: transform 0.1s ease, box-shadow 0.15s ease, border-style 0.15s ease, border-color 0.15s ease, opacity 0.2s ease, background-color 0.2s ease;
+    user-select: none; margin-bottom: 3px; color: var(--text-color); z-index: 1;
+    opacity: 1; box-sizing: border-box;
+}
+.time-block:hover { transform: scale(1.08); z-index: 2;}
+.time-block.selected {
+    border-style: solid !important; border-width: 2.5px !important;
+    border-color: var(--block-selected-border-color) !important;
+    box-shadow: 0 0 0 1.5px var(--block-selected-border-color), 0 0 6px var(--block-selected-shadow-color) !important;
+    transform: scale(1.05); z-index: 3; opacity: 1 !important;
+}
+
+.time-block.viewing-today.is-past.has-activity { opacity: var(--past-activity-opacity); }
+.time-block.viewing-today.is-past:not(.has-activity) {
+    opacity: var(--past-empty-block-opacity); background-color: #282828;
+}
+.time-block.viewing-today.is-future.has-activity {
+    background-color: transparent !important; border-style: solid;
+    border-width: var(--future-activity-border-thickness) !important;
+    font-size: calc(var(--block-size) * 0.45); opacity: 1;
+}
+
+.time-block.viewing-today.is-current {
+    border-style: solid; border-width: 2.5px; transform: scale(1.1);
+    z-index: 4; opacity: 1 !important;
+}
+.time-block.viewing-today.is-current.has-activity { transform: scale(1); }
+.time-block.viewing-today.is-current:not(.has-activity) {
+    border-color: var(--block-current-border-highlight) !important;
+    box-shadow: 0 0 8px var(--block-current-border-highlight);
+}
+
+.block-time-label {
+    font-size: var(--block-time-label-size); color: var(--text-color-secondary); line-height: 1; text-align: center;
+}
+
+.modal {
+    display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%;
+    overflow: auto; background-color: rgba(0,0,0,0.75); padding-top: 5vh;
+    font-family: 'Funnel Display', sans-serif;
+}
+.modal-content {
+    background-color: var(--secondary-bg); margin: 5vh auto; padding: 20px;
+    border: 1px solid var(--border-color); border-radius: 10px; width: 90%;
+    max-width: 380px; 
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3); position: relative; color: var(--text-color);
+    box-sizing: border-box;
+}
+
+.auth-modal-content {
+    max-width: 320px;
+}
+
+.auth-toggle-section {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 0.9em;
+    color: var(--text-color-secondary);
+}
+
+.auth-toggle-section a {
+    color: var(--text-color);
+    text-decoration: underline;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.error-message {
+    color: var(--danger-color);
+    font-size: 0.85em;
+    margin-top: 5px;
+    text-align: center;
+    font-weight: 700;
+}
+.close-button {
+    color: var(--text-color-secondary); position: absolute; top: 15px; right: 20px;
+    font-size: 30px; font-weight: bold; line-height: 1; transition: color 0.2s ease; z-index: 10;
+}
+.close-button:hover, .close-button:focus { color: var(--text-color); text-decoration: none; cursor: pointer; }
+
+.modal-header-flex { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0; }
+.modal-header-flex h2 { margin-bottom: 0; font-size: 1.4em; font-weight: 700; color: var(--text-color); }
+
+.add-new-activity-btn-modal {
+    border: 1px solid var(--border-color);
+    background-color: var(--accent-color); color: var(--accent-text-color); 
+    border-radius: 6px; padding: 8px 15px; font-size: 0.9em; font-weight: 700;
+    font-family: 'Funnel Display', sans-serif; cursor: pointer; transition: background-color 0.2s ease;
+}
+.add-new-activity-btn-modal.full-width-modal-btn {
+    border: 1px solid var(--border-color);
+    width: 60%; margin-top: 0px; margin-bottom: 15px;
+}
+.add-new-activity-btn-modal:hover { background-color: var(--accent-color-hover); }
+
+.form-input {
+    width: 100%;
+}
+
+#activityForm .form-row { display: flex; gap: 10px; align-items: flex-end; width: 100%; }
+#activityForm .form-group { display: flex; flex-direction: column; width: 100%; }
+#activityForm .form-group label { margin-bottom: 4px; font-size: 0.85em; }
+#activityForm .form-group-name { flex-grow: 1; }
+#activityForm .form-group-color { flex-grow: 1; min-width: 60px; max-width: 80px; }
+#activityForm .form-group-emoji { flex-grow: 1; min-width: 60px; max-width: 80px; }
+
+#activityForm input[type="text"], #activityForm input[type="color"] {
+    width: 100%; padding: 9px 10px; border: 1px solid var(--border-color); border-radius: 6px;
+    box-sizing: border-box; font-size: 0.95em; background-color: var(--tertiary-bg); color: var(--text-color);
+    font-family: 'Funnel Display', sans-serif;
+}
+#activityForm input[type="color"] { height: 40px; padding: 4px; }
+#activityForm input#activityEmoji { text-align: center; font-size: 1.2em; height: 40px; }
+
+#activityForm button[type="submit"] {
+    border: 1px solid var(--border-color);
+    background-color: var(--accent-color); color: var(--accent-text-color);
+    padding: 10px 18px; border-radius: 6px; cursor: pointer; font-size: 0.95em; font-weight: 700; width: 100%;
+    margin-top: 15px; transition: background-color 0.2s ease; font-family: 'Funnel Display', sans-serif;
+}
+#activityForm button[type="submit"]:hover { background-color: var(--accent-color-hover); }
+
+.modal-subtitle {
+    margin-top: 25px; margin-bottom: 12px; font-size: 1.2em; color: var(--text-color);
+    border-bottom: 1px solid var(--border-color); padding-bottom: 8px; font-weight: 700;
+}
+.activities-list-container-no-scroll {
+    border: 1px solid var(--border-color); border-radius: 6px; background-color: var(--tertiary-bg);
+}
+
+#activitiesList, #assignableActivitiesList { list-style-type: none; padding: 0; margin: 0; }
+#activitiesList li, #assignableActivitiesList li {
+    padding: 10px 12px; border-bottom: 1px solid var(--border-color); display: flex;
+    align-items: center; justify-content: space-between; cursor: default; transition: background-color 0.2s ease;
+}
+#assignableActivitiesList li { cursor: pointer; }
+#assignableActivitiesList li:hover { background-color: rgba(255,255,255,0.05); }
+#activitiesList li:last-child, #assignableActivitiesList li:last-child { border-bottom: none; }
+
+.activity-info { display: flex; align-items: center; gap: 10px; flex-grow: 1; }
+.activity-color-preview {
+    width: 20px; height: 20px; border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.3); flex-shrink: 0;
+}
+.activity-name-emoji { font-weight: 400; color: var(--text-color); font-size: 0.95em; }
+.activity-actions { display: flex; align-items: center; }
+.activity-actions button {
+    background-color: transparent; border: 1px solid var(--text-color-secondary);
+    color: var(--text-color-secondary); padding: 4px 6px; border-radius: 4px; cursor: pointer;
+    margin-left: 5px; font-size: 0.7em; font-weight: 400; font-family: 'Funnel Display', sans-serif;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    min-width: 20px; line-height: 1;
+}
+.activity-actions button.reorder-btn { font-size: 1em; padding: 2px 4px; }
+.activity-actions button.edit-btn:hover { background-color: var(--warning-color); border-color: var(--warning-color); color: var(--primary-bg); }
+.activity-actions button.delete-btn { border-color: var(--danger-color); color: var(--danger-color); }
+.activity-actions button.delete-btn:hover { background-color: var(--danger-color); color: white; }
+
+#selectActivityForBlocksModal .modal-content p { display: none; }
+#assignableActivitiesList .activity-actions { display: none; }
+
+#copyDayModal .modal-content { max-width: 350px; }
+#copyDayModal h2 { color: var(--text-color); }
+#copyDayModal p { margin: 10px 0 5px 0; }
+#copyDayModal select {
+    width: 100%; padding: 10px; margin-bottom: 15px; border: 1px solid var(--border-color);
+    border-radius: 6px; background-color: var(--tertiary-bg); color: var(--text-color);
+    font-family: 'Funnel Display', sans-serif; font-size: 1em;
+}
+#copyDayModal button#confirmCopyDayBtn {
+    width: 100%; padding: 10px; background-color: var(--accent-color); color: var(--accent-text-color);
+    border: 1px solid var(--border-color);
+    border-radius: 6px; font-family: 'Funnel Display', sans-serif;
+    font-size: 1em; font-weight: 700; cursor: pointer;
+}
+#copyDayModal button#confirmCopyDayBtn:hover { background-color: var(--accent-color-hover); }
+
+#loadingOverlay {
+    display: none; position: fixed; left: 0; top: 0; width: 100%; height: 100%;
+    background-color: rgba(0, 0, 0, 0.7); z-index: 2000; color: white;
+    text-align: center; padding-top: 40vh;
+}
+.spinner {
+    border: 4px solid rgba(255, 255, 255, 0.3); border-radius: 50%; border-top: 4px solid #fff;
+    width: 40px; height: 40px; animation: spin 1s linear infinite; margin: 0 auto 20px auto;
+}
+@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+@media (min-width: 768px) {
+    :root {
+        --block-size: 52px; --block-gap: 5px; --grid-padding: 10px;
+        --block-time-label-size: 0.6em; --future-activity-border-thickness: 3px;
+    }
+    #app {
+        padding: 20px 20px calc(var(--bottom-toolbar-height) + 20px) 20px;
+        max-width: var(--app-max-width-desktop); margin: 20px auto;
+        border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+    #appHeader h1#appTitle { font-size: 2.5em; }
+    #currentActivityDisplay { font-size: 1.3em; max-width: 50%; }
+    #routineCodeInput { font-size: 1em; padding: 10px 12px; }
+    #loadRoutineBtn, .header-action-btn { font-size: 1em; padding: 10px 18px; }
+    .day-btn { font-size: 0.9em; padding: 8px 12px; max-width: 90px; }
+    #bottomActionToolbar button { font-size: 0.9em; min-height: 42px; }
+    .hour-label { font-size: 0.9em; min-width: 55px; padding-right: 12px; padding-left: 12px; }
+    .time-block { font-size: calc(var(--block-size) * 0.55); }
+    .modal-content { max-width: 500px; } /* Modais maiores no desktop */
+    .modal-header-flex h2 { font-size: 1.6em; }
+    #activityForm .form-group label { font-size: 0.9em; }
+    #activityForm input, #activityForm button[type="submit"] { font-size: 1em; }
+    .modal-subtitle { font-size: 1.3em; }
+    .activity-name-emoji { font-size: 1em; }
+    .activity-actions button { font-size: 0.75em; }
+}
+
+@media (min-width: 1024px) {
+    :root { --block-size: 64px; --block-gap: 12px; --block-time-label-size: 0.8em; }
+     #appHeader h1#appTitle { font-size: 2.8em; }
+    #currentActivityDisplay { font-size: 1.5em; }
+    .hour-label { font-size: 1em; min-width: 60px; }
+}
+
