@@ -9,34 +9,71 @@
     <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     
-    <!-- Firebase SDKs -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-bg': '#121212',
+                        'secondary-bg': '#181818',
+                        'tertiary-bg': '#282828',
+                        'text-color': '#FFFFFF',
+                        'text-secondary': '#b0b0b0',
+                        'border-color': '#303030',
+                        'accent': '#000000',
+                        'accent-hover': '#1a1a1a',
+                        'accent-text': '#FFFFFF',
+                        'warning': '#ffc107',
+                        'danger': '#f44336'
+                    },
+                    fontFamily: {
+                        sans: ['"Funnel Display"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
     <script src="https://www.gstatic.com/firebasejs/10.10.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.10.0/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.10.0/firebase-firestore-compat.js"></script>
 </head>
-<body>
-    <div id="app">
-        <header id="appHeader">
-            <div class="header-top-row">
-                <h1 id="appTitle"><span class="title-main">rotina</span><span id="titleRoutineCode" class="title-code"> </span></h1>
-                <div class="header-auth-controls">
-                    <button id="openAuthModalBtn" class="auth-btn">Entrar</button>
-                    <button id="logoutBtn" class="auth-btn" style="display: none;">Sair</button>
+<body class="bg-primary-bg text-text-color font-sans min-h-screen flex justify-center m-0 p-0 box-border">
+    <div id="app" class="w-full min-h-screen bg-secondary-bg box-border flex flex-col relative" style="padding: 15px 5px calc(var(--bottom-toolbar-height) + 15px) 5px; max-width: 600px; box-shadow: 0 0 20px rgba(0,0,0,0.5);">
+        <header id="appHeader" class="bg-primary-bg/70 backdrop-blur-lg border border-[#fff]/10 rounded-2xl p-4 pt-3 mb-4 sticky top-2 z-[100] shadow-md">
+            <div class="flex justify-between items-center mb-3">
+                <div class="flex items-end">
+                    <h1 id="appTitle" class="text-[1.8em] lg:text-[2.4em] leading-none m-0 flex-grow font-extrabold tracking-wide">rotina </h1>
+                        <p id="titleRoutineCode" class="text-text-secondary text-[1em] lg:text-[1.3em] font-normal ml-2 mb-0.5 leading-none"> </p>
                 </div>
-                <div id="currentActivityDisplay">
-                    Agora: <span id="nowActivityText">-</span>
+                <div class="flex gap-2.5 items-center">
+                    <button id="openAuthModalBtn" class="bg-tertiary-bg text-text-color border border-border-color px-3 py-1.5 rounded-md text-sm font-bold hover:bg-accent-hover transition-colors">Entrar</button>
+                    <button id="logoutBtn" class="bg-tertiary-bg text-text-color border border-border-color px-3 py-1.5 rounded-md text-sm font-bold hover:bg-accent-hover transition-colors" style="display: none;">Sair</button>
                 </div>
             </div>
-            <div id="routineCodeSection" style="display: none;">
-                <!-- Este input talvez nem seja mais necessário com o auth logado, mas mantemos escondido por enquanto caso precise -->
-                <input type="text" id="routineCodeInput" placeholder="Seu código de rotina">
-                <button id="loadRoutineBtn">Carregar</button>
+            <div class="flex items-center justify-around w-full mb-4">
+                <div id="currentActivityDisplay" class="bg-border-color/30 px-3 py-1 rounded-full text-[1em] flex items-center 
+                    justify-center whitespace-nowrap overflow-hidden text-ellipsis max-w-[60%] ml-2 border border-border-color/50">
+                    Agora: <span id="nowActivityText" class="font-bold ml-1 w-full truncate">-</span>
+                </div>
+                <div id="currentActivityDisplay" class="bg-border-color/30 px-3 py-1 rounded-full text-[1em] flex items-center 
+                    justify-center whitespace-nowrap overflow-hidden text-ellipsis max-w-[60%] ml-2 border border-border-color/50">
+                    Agora: <span id="nowActivityText" class="font-bold ml-1 w-full truncate">-</span>
+                </div>
             </div>
-            <div id="daySelectorContainer">
+            
+            <div id="routineCodeSection" class="flex gap-2 mb-4 justify-center items-center" style="display: none;">
+                <input type="text" id="routineCodeInput" placeholder="Seu código de rotina" class="flex-grow max-w-[200px] bg-tertiary-bg text-text-color border border-border-color rounded-md px-2.5 py-2 text-sm font-bold">
+                <button id="loadRoutineBtn" class="bg-accent text-accent-text border border-border-color px-3 py-1.5 rounded-md text-sm font-bold">Carregar</button>
             </div>
-            <div class="header-actions-group">
-                <button id="copyDayBtn" class="header-action-btn">Copiar Dia</button>
-                <button id="clearAllBlocksHeaderBtn" class="header-action-btn danger-btn">Limpar Dia</button>
+            
+            <div id="daySelectorContainer" class="flex justify-between gap-1.5 mb-2.5">
+            </div>
+            
+            <div class="flex justify-between gap-2.5">
+                <button id="copyDayBtn" class="flex-1 w-full bg-tertiary-bg text-text-color border border-border-color px-3 py-1.5 rounded-md text-[0.85em] font-normal transition-colors hover:bg-[#3f3f3f]">Substituir Dia</button>
+                <button id="clearAllBlocksHeaderBtn" class="flex-1 w-full bg-tertiary-bg text-text-color border border-border-color px-3 py-1.5 rounded-md text-[0.85em] font-normal transition-colors hover:bg-danger hover:border-danger hover:text-white disabled:opacity-50 disabled:cursor-not-allowed">Limpar Dia</button>
             </div>
         </header>
 
@@ -44,93 +81,94 @@
         </div>
     </div>
 
-    <div id="bottomActionToolbar">
-        <button id="assignActivityToSelectedBtn">Atribuir</button>
-        <button id="clearSelectedBlocksBtn">Limpar</button>
-        <button id="manageActivitiesBtn">Gerenciar</button>
-        <button id="saveRoutineCloudBtn">Salvar</button>
+    <div id="bottomActionToolbar" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[600px] bg-primary-bg/70 backdrop-blur-lg border-t border-border-color p-2 shadow-[0_-2px_8px_rgba(0,0,0,0.3)] flex justify-around gap-1.5 box-border items-center z-[100]" style="height: var(--bottom-toolbar-height);">
+        <button id="assignActivityToSelectedBtn" class="flex-1 max-w-[120px] bg-accent text-accent-text border border-border-color px-1.5 py-2 rounded-md text-[0.8em] font-bold cursor-pointer transition-colors disabled:opacity-40 disabled:cursor-not-allowed uppercase tracking-wider">Atribuir</button>
+        <button id="clearSelectedBlocksBtn" class="flex-1 max-w-[120px] bg-accent text-accent-text border border-border-color px-1.5 py-2 rounded-md text-[0.8em] font-bold cursor-pointer transition-colors disabled:opacity-40 disabled:cursor-not-allowed uppercase tracking-wider">Limpar</button>
+        <button id="manageActivitiesBtn" class="flex-1 max-w-[120px] bg-accent text-accent-text border border-border-color px-1.5 py-2 rounded-md text-[0.8em] font-bold cursor-pointer transition-colors disabled:opacity-40 disabled:cursor-not-allowed uppercase tracking-wider">Gerenciar</button>
+        <button id="saveRoutineCloudBtn" class="flex-1 max-w-[120px] bg-text-color text-primary-bg border-none px-1.5 py-2 rounded-md text-[0.8em] font-extrabold cursor-pointer hover:bg-[#e0e0e0] transition-colors disabled:bg-border-color disabled:text-text-secondary disabled:cursor-not-allowed uppercase tracking-wider shadow-[0_0_10px_rgba(255,255,255,0.2)]">Salvar</button>
     </div>
 
-    <div id="activityModal" class="modal">
-        <div class="modal-content">
-            <span class="close-button">×</span>
-            <h2>Gerenciar Atividades</h2>
-            <form id="activityForm">
+    <div id="activityModal" class="modal hidden fixed inset-0 w-full h-full bg-black/70 z-[2000] overflow-y-auto">
+        <div class="modal-content bg-secondary-bg m-[10%_auto] p-5 w-11/12 max-w-[380px] rounded-xl border border-border-color shadow-[0_8px_20px_rgba(0,0,0,0.3)] relative text-text-color box-border">
+            <span class="close-button absolute top-4 right-5 text-text-secondary text-3xl font-bold leading-none cursor-pointer hover:text-text-color transition-colors z-10">&times;</span>
+            <h2 class="text-xl mt-0 mb-4 font-extrabold text-accent-text">Gerenciar Atividades</h2>
+            <form id="activityForm" class="flex flex-col gap-4">
                 <input type="hidden" id="activityId">
-                <div class="form-row">
-                    <div class="form-group form-group-name">
-                        <label for="activityName">Nome:</label>
-                        <input type="text" id="activityName" required>
+                <div class="flex gap-2.5 items-end w-full">
+                    <div class="flex flex-col flex-grow w-full">
+                        <label for="activityName" class="mb-1 text-[0.85em]">Nome:</label>
+                        <input type="text" id="activityName" required class="w-full bg-tertiary-bg text-text-color border border-border-color rounded-md px-2.5 py-2 text-sm font-bold">
                     </div>
-                    <div class="form-group form-group-color">
-                        <label for="activityColor">Cor:</label>
-                        <input type="color" id="activityColor" value="#FFFFFF">
+                    <div class="flex flex-col flex-grow min-w-[60px] max-w-[80px] w-full">
+                        <label for="activityColor" class="mb-1 text-[0.85em]">Cor:</label>
+                        <input type="color" id="activityColor" value="#FFFFFF" class="w-full h-[38px] bg-tertiary-bg border border-border-color rounded-md p-1 cursor-pointer">
                     </div>
-                    <div class="form-group form-group-emoji">
-                        <label for="activityEmoji">Emoji:</label>
-                        <input type="text" id="activityEmoji" maxlength="2" placeholder="">
+                    <div class="flex flex-col flex-grow min-w-[60px] max-w-[80px] w-full">
+                        <label for="activityEmoji" class="mb-1 text-[0.85em]">Emoji:</label>
+                        <input type="text" id="activityEmoji" maxlength="2" placeholder="" class="w-full bg-tertiary-bg text-text-color border border-border-color rounded-md px-2.5 py-2 text-sm font-bold text-center">
                     </div>
                 </div>
-                <button type="submit" id="saveActivityBtn">Adicionar Atividade</button>
+                <button type="submit" id="saveActivityBtn" class="w-full bg-accent text-accent-text border border-border-color rounded-md py-2.5 font-bold text-base cursor-pointer hover:bg-accent-hover transition-colors mb-4">Adicionar Atividade</button>
             </form>
-            <h3 class="modal-subtitle">Atividades Existentes:</h3>
-            <div class="activities-list-container-no-scroll">
-                <ul id="activitiesList"></ul>
+            <h3 class="mt-5 mb-2.5 text-[1.1em] font-normal text-text-secondary border-b border-border-color pb-1.5">Atividades Existentes:</h3>
+            <div class="activities-list-container-no-scroll border border-border-color rounded-md bg-tertiary-bg">
+                <ul id="activitiesList" class="list-none p-0 m-0"></ul>
             </div>
         </div>
     </div>
 
-    <div id="selectActivityForBlocksModal" class="modal">
-        <div class="modal-content">
-            <span class="close-button">×</span>
-            <button id="openCreateActivityFromSelectModalBtn" class="add-new-activity-btn-modal full-width-modal-btn">+ Nova Atividade</button>
-            <div class="activities-list-container-no-scroll modal-list-spacing">
-                <ul id="assignableActivitiesList"></ul>
+    <div id="selectActivityForBlocksModal" class="modal hidden fixed inset-0 w-full h-full bg-black/70 z-[2000] overflow-y-auto">
+        <div class="modal-content bg-secondary-bg m-[10%_auto] p-5 w-11/12 max-w-[380px] rounded-xl border border-border-color shadow-[0_8px_20px_rgba(0,0,0,0.3)] relative text-text-color box-border">
+            <span class="close-button absolute top-4 right-5 text-text-secondary text-3xl font-bold leading-none cursor-pointer hover:text-text-color transition-colors z-10">&times;</span>
+            <button id="openCreateActivityFromSelectModalBtn" class="w-full bg-tertiary-bg text-text-color border border-text-color/50 rounded-md py-2.5 font-bold text-[1.1em] cursor-pointer hover:bg-accent hover:border-text-color transition-colors mb-4 border-dashed">+ Nova Atividade</button>
+            <div class="activities-list-container-no-scroll border border-border-color rounded-md bg-tertiary-bg mt-5">
+                <ul id="assignableActivitiesList" class="list-none p-0 m-0"></ul>
             </div>
         </div>
     </div>
 
-    <div id="copyDayModal" class="modal">
-        <div class="modal-content">
-            <span class="close-button">×</span>
-            <h2>Copiar Organização do Dia</h2>
-            <p>Copiar de:</p>
-            <select id="copyFromDaySelect">
+    <div id="copyDayModal" class="modal hidden fixed inset-0 w-full h-full bg-black/70 z-[2000] overflow-y-auto">
+        <div class="modal-content bg-secondary-bg m-[10%_auto] p-5 w-11/12 max-w-[380px] rounded-xl border border-border-color shadow-[0_8px_20px_rgba(0,0,0,0.3)] relative text-text-color box-border">
+            <span class="close-button absolute top-4 right-5 text-text-secondary text-3xl font-bold leading-none cursor-pointer hover:text-text-color transition-colors z-10">&times;</span>
+            <h2 class="text-xl mt-0 mb-4 font-normal text-accent-text">Substituir organização de <strong id="copyToDayDisplay" class="text-text-color font-black"></strong></h2>
+            <p class="mb-2">pelo dia:</p>
+            <select id="copyFromDaySelect" class="w-full bg-tertiary-bg text-text-color border border-border-color rounded-md p-2.5 mb-4 text-base focus:outline-none focus:border-text-color/50">
             </select>
-            <p>Para: <strong id="copyToDayDisplay"></strong> (dia atual)</p>
-            <button id="confirmCopyDayBtn">Confirmar Cópia</button>
+            <!-- <p class="mb-5 text-[1.05em]">Para: <strong id="copyToDayDisplay" class="text-text-color"></strong> <span class="text-sm font-normal text-text-secondary">(dia atual)</span></p> -->
+            <button id="confirmCopyDayBtn" class="w-full bg-accent text-accent-text border border-border-color rounded-md py-2.5 font-bold text-base cursor-pointer hover:bg-accent-hover transition-colors">Substituir</button>
         </div>
     </div>
 
-    <div id="loadingOverlay">
-        <div class="spinner"></div>
+    <div id="loadingOverlay" class="hidden fixed inset-0 w-full h-full bg-black/70 z-[3000] text-text-color text-center pt-[40vh]">
+        <div class="spinner border-4 border-white/30 border-t-white rounded-full w-10 h-10 animate-spin mx-auto mb-5"></div>
         <p>Carregando...</p>
     </div>
 
     <!-- Modal de Autenticação -->
-    <div id="authModal" class="modal">
-        <div class="modal-content auth-modal-content">
-            <span class="close-button" id="closeAuthModalBtn">×</span>
-            <h2 id="authModalTitle">Entrar</h2>
+    <div id="authModal" class="modal hidden fixed inset-0 w-full h-full bg-black/70 z-[2000] overflow-y-auto">
+        <div class="modal-content bg-secondary-bg m-[10%_auto] p-5 w-11/12 max-w-[320px] rounded-xl border border-border-color shadow-[0_8px_20px_rgba(0,0,0,0.3)] relative text-text-color box-border">
+            <span class="close-button absolute top-4 right-5 text-text-secondary text-3xl font-bold leading-none cursor-pointer hover:text-text-color transition-colors z-10" id="closeAuthModalBtn">&times;</span>
+            <h2 id="authModalTitle" class="text-xl mt-0 mb-4 font-extrabold text-accent-text">Entrar</h2>
             
-            <form id="authForm" class="form-css">
-                <div class="form-group">
-                    <label for="authEmail">E-mail</label>
-                    <input type="email" id="authEmail" class="form-input" required placeholder="seu@email.com">
+            <form id="authForm" class="flex flex-col gap-4">
+                <div class="flex flex-col w-full">
+                    <label for="authEmail" class="mb-1 text-[0.85em]">E-mail</label>
+                    <input type="email" id="authEmail" class="w-full bg-tertiary-bg text-text-color border border-border-color rounded-md px-2.5 py-2 text-sm font-bold" required placeholder="seu@email.com">
                 </div>
-                <div class="form-group">
-                    <label for="authPassword">Senha</label>
-                    <input type="password" id="authPassword" class="form-input" required placeholder="Sua senha secreta">
+                <div class="flex flex-col w-full">
+                    <label for="authPassword" class="mb-1 text-[0.85em]">Senha</label>
+                    <input type="password" id="authPassword" class="w-full bg-tertiary-bg text-text-color border border-border-color rounded-md px-2.5 py-2 text-sm font-bold" required placeholder="Sua senha secreta">
                 </div>
                 <!-- Mensagem de erro -->
-                <p id="authErrorMessage" class="error-message" style="display: none;"></p>
-                <div style="display: flex; justify-content: center;">
-                    <button type="submit" id="authSubmitBtn" class="auth-btn">Entrar</button>
+                <p id="authErrorMessage" class="text-danger text-[0.85em] mt-1 text-center font-bold" style="display: none;"></p>
+                
+                <div class="flex justify-center mt-2">
+                    <button type="submit" id="authSubmitBtn" class="w-full bg-accent text-accent-text border border-border-color rounded-md py-2.5 font-bold text-base cursor-pointer hover:bg-accent-hover transition-colors">Entrar</button>
                 </div>
             </form>
 
-            <div class="auth-toggle-section">
-                <p id="authToggleText">Ainda não tem conta? <a href="#" id="authToggleBtn">Criar uma agora</a></p>
+            <div class="mt-5 text-center text-sm text-text-secondary">
+                <p id="authToggleText">Ainda não tem conta? <a href="#" id="authToggleBtn" class="text-text-color underline font-bold cursor-pointer">Criar uma agora</a></p>
             </div>
         </div>
     </div>

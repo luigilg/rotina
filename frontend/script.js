@@ -33,9 +33,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const authErrorMessage = document.getElementById('authErrorMessage');
     const routineCodeSection = document.getElementById('routineCodeSection');
 
-    // Remove legacy GOOGLE_SCRIPT_URL (Firebase will handle it now)
-    // const GOOGLE_SCRIPT_URL = '...';
-
     const timeGridContainer = document.getElementById('timeGridContainer');
     const daySelectorContainer = document.getElementById('daySelectorContainer');
     const appTitleElement = document.getElementById('appTitle');
@@ -88,7 +85,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function updateAppTitle() {
         if (currentRoutineCode) {
-            titleRoutineCodeSpan.textContent = `: ${currentRoutineCode}`;
+            titleRoutineCodeSpan.textContent = ` ${currentRoutineCode}`;
         } else {
             titleRoutineCodeSpan.textContent = '';
         }
@@ -168,7 +165,7 @@ document.addEventListener('DOMContentLoaded', () => {
             };
             
             await db.collection("routines").doc(currentUser.uid).set(dataToSave);
-            alert("Sucesso! Sua rotina foi salva na nuvem.");
+            // alert("Sucesso! Sua rotina foi salva na nuvem.");
             saveLocalData();
         } catch (error) {
             console.error("Erro ao salvar no Firestore:", error);
@@ -269,23 +266,30 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function generateTimeGrid() {
+        // ... (Mantendo a wrapper class #timeGridContainer no HTML mas formatando o flex via CSS puro ainda por causa das dinâmicas. Vou limpar as classes no JS)
         timeGridContainer.innerHTML = '';
         const displayHours = getDisplayOrderHours();
         displayHours.forEach(hour => {
             const hourLabel = document.createElement('div');
-            hourLabel.classList.add('hour-label'); hourLabel.textContent = `${String(hour).padStart(2, '0')}:00`;
+            hourLabel.classList.add('hour-label', 'text-center', 'py-1', 'border-b', 'border-border-color', 'font-bold', 'text-text-secondary', 'cursor-pointer', 'rounded-md', 'transition-colors', 'hover:bg-white/5'); 
+            hourLabel.textContent = `${String(hour).padStart(2, '0')}:00`;
             hourLabel.dataset.hour = hour;
             hourLabel.addEventListener('click', () => handleHourLabelClick(hour));
             timeGridContainer.appendChild(hourLabel);
             for (let minuteBlock = 0; minuteBlock < 6; minuteBlock++) {
-                const cellWrapper = document.createElement('div'); cellWrapper.classList.add('block-cell-wrapper');
-                const block = document.createElement('div'); block.classList.add('time-block');
+                const cellWrapper = document.createElement('div'); 
+                cellWrapper.classList.add('block-cell-wrapper', 'flex', 'flex-col', 'items-center', 'justify-center', 'relative');
+                
+                const block = document.createElement('div'); 
+                block.classList.add('time-block');
                 const blockId = `block_${String(hour).padStart(2, '0')}_${minuteBlock}`;
                 block.dataset.id = blockId; block.dataset.hour = hour; 
                 block.dataset.minuteIndex = minuteBlock;
                 block.addEventListener('click', () => handleBlockClick(block));
                 cellWrapper.appendChild(block);
-                const timeLabel = document.createElement('div'); timeLabel.classList.add('block-time-label');
+                
+                const timeLabel = document.createElement('div'); 
+                timeLabel.classList.add('block-time-label', 'text-[0.65em]', 'text-text-secondary', 'mt-1', 'font-bold');
                 timeLabel.textContent = `${String(hour).padStart(2, '0')}:${String(minuteBlock * 10).padStart(2, '0')}`;
                 cellWrapper.appendChild(timeLabel);
                 timeGridContainer.appendChild(cellWrapper);
@@ -622,27 +626,53 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     
     function createActivityListItem(activity, listElement, includeActions, index, totalActivities) {
-        const li = document.createElement('li'); li.dataset.activityId = activity.id;
-        const infoDiv = document.createElement('div'); infoDiv.classList.add('activity-info');
-        const colorPreview = document.createElement('span'); colorPreview.classList.add('activity-color-preview');
+        const li = document.createElement('li'); 
+        li.dataset.activityId = activity.id;
+        li.classList.add('p-2.5', 'border-b', 'border-border-color', 'flex', 'items-center', 'justify-between', 'cursor-default', 'transition-colors', 'hover:bg-white/5');
+        
+        const infoDiv = document.createElement('div'); 
+        infoDiv.classList.add('flex', 'items-center', 'gap-2.5');
+        
+        const colorPreview = document.createElement('span'); 
+        colorPreview.classList.add('inline-block', 'w-4', 'h-4', 'rounded-full', 'border', 'border-border-color');
         colorPreview.style.backgroundColor = activity.color;
-        const nameEmojiSpan = document.createElement('span'); nameEmojiSpan.classList.add('activity-name-emoji');
+        
+        const nameEmojiSpan = document.createElement('span'); 
+        nameEmojiSpan.classList.add('font-bold', 'text-sm');
         nameEmojiSpan.textContent = `${activity.emoji || ''} ${activity.name}`;
+        
         infoDiv.appendChild(colorPreview); infoDiv.appendChild(nameEmojiSpan); li.appendChild(infoDiv);
+        
         if (includeActions) {
-            const actionsDiv = document.createElement('div'); actionsDiv.classList.add('activity-actions');
-            const upBtn = document.createElement('button'); upBtn.innerHTML = '▲'; upBtn.classList.add('reorder-btn');
+            const actionsDiv = document.createElement('div'); 
+            actionsDiv.classList.add('flex', 'gap-1.5', 'items-center');
+            
+            const btnClasses = ['bg-transparent', 'border', 'border-border-color', 'rounded-md', 'text-text-color', 'cursor-pointer', 'transition-colors', 'min-w-[20px]', 'leading-none'];
+            
+            const upBtn = document.createElement('button'); upBtn.innerHTML = '▲'; 
+            upBtn.classList.add(...btnClasses, 'text-[1em]', 'px-1', 'py-0.5', 'hover:bg-[#3f3f3f]');
             upBtn.title = "Mover para cima"; upBtn.disabled = (index === 0);
             upBtn.onclick = (e) => { e.stopPropagation(); moveActivity(activity.id, 'up'); }; actionsDiv.appendChild(upBtn);
-            const downBtn = document.createElement('button'); downBtn.innerHTML = '▼'; downBtn.classList.add('reorder-btn');
+            
+            const downBtn = document.createElement('button'); downBtn.innerHTML = '▼'; 
+            downBtn.classList.add(...btnClasses, 'text-[1em]', 'px-1', 'py-0.5', 'hover:bg-[#3f3f3f]');
             downBtn.title = "Mover para baixo"; downBtn.disabled = (index === totalActivities - 1);
             downBtn.onclick = (e) => { e.stopPropagation(); moveActivity(activity.id, 'down'); }; actionsDiv.appendChild(downBtn);
-            const editBtn = document.createElement('button'); editBtn.textContent = '✏️'; editBtn.classList.add('edit-btn');
+            
+            const editBtn = document.createElement('button'); editBtn.textContent = '✏️'; 
+            editBtn.classList.add(...btnClasses, 'text-lg', 'px-1.5', 'py-1', 'hover:bg-warning', 'hover:border-warning', 'hover:text-primary-bg');
             editBtn.onclick = (e) => { e.stopPropagation(); prepareEditActivity(activity); }; actionsDiv.appendChild(editBtn);
-            const deleteBtn = document.createElement('button'); deleteBtn.textContent = '🗑️'; deleteBtn.classList.add('delete-btn');
+            
+            const deleteBtn = document.createElement('button'); deleteBtn.textContent = '🗑️'; 
+            deleteBtn.classList.add(...btnClasses, 'text-lg', 'px-1.5', 'py-1', 'border-danger', 'text-danger', 'hover:bg-danger', 'hover:text-white');
             deleteBtn.onclick = (e) => { e.stopPropagation(); deleteActivity(activity.id); }; actionsDiv.appendChild(deleteBtn);
+            
             li.appendChild(actionsDiv);
-        } else { li.addEventListener('click', () => assignActivityToSelectedBlocks(activity.id)); }
+        } else { 
+            li.classList.remove('cursor-default');
+            li.classList.add('cursor-pointer', 'hover:bg-accent-hover');
+            li.addEventListener('click', () => assignActivityToSelectedBlocks(activity.id)); 
+        }
         listElement.appendChild(li);
     }
 
